@@ -1,0 +1,163 @@
+# Content brief for the portfolio draft
+
+All copy here is meant to be published.
+Unknown facts are marked TODO and must render as visible placeholders. Never invent facts.
+
+## Site goals
+- Recruiters (aerospace, propulsion, test, design) get the engineering story in 30 seconds.
+- Anyone who clicks through gets the full person: hobbies, photography, music.
+- Definition of done for draft 1: builds, deploys to GitHub Pages, every page below exists,
+  every entry uses the shared Entry component, all unknowns are visible TODO placeholders,
+  Playwright screenshots pass at 390 / 768 / 1440 px in light and dark.
+
+## Design direction
+- Signature element: a title block styled like the one on an engineering drawing
+  (name, discipline, school, focus, contact in ruled cells). Everything else stays quiet.
+- Polished means: a real type scale, consistent spacing, good image treatment for photos
+  and posters. It does not mean gradients, card grids everywhere, or scroll animation.
+- Style skill: TODO (choose one from awesome-design-skills, minimal family).
+
+## Header and contact
+- Name: Tanush Ashok
+- B.S. Aerospace Engineering, Purdue University, May 2027. Minor: TODO verify against resume.
+- Focus: aerodynamics, propulsion, test and structural analysis
+- Contact: email TODO verify, LinkedIn TODO verify, resume PDF at /docs/Tanush_Ashok_Resume.pdf
+
+## About (home page, top)
+I'm an aerospace engineering student at Purdue, graduating May 2027. I got hooked early: the GE90
+on the 777 was my favorite engine growing up, and watching Falcon 9 land made spaceflight feel
+like a problem you could iterate your way through. Since then I've worked on repair tooling for
+CFM56 engines at StandardAero, test hardware at GE Aerospace, a hypersonic aerodynamics solver,
+and an experiment enclosure for Purdue 1. The part I like most is the stretch between analysis
+and hardware: getting a number, checking it by hand, and building the thing it's for. Outside
+engineering, I'm usually behind a camera, mixing house music, or watching the Yankees.
+
+## Home page sections, in order
+Projects, Research, Papers, Experience. Nav also links to "Beyond engineering".
+
+## Projects
+
+### Purdue 1 experiment enclosure (in progress, Aug 2026 to present)
+Purdue 1 is Purdue's all-Boilermaker suborbital research flight with Virgin Galactic, scheduled
+for 2027. I'm on the team designing the composite laminate enclosure that will house experiments
+on the flight. I'm running FEA in 3DEXPERIENCE to verify the box against Virgin Galactic's flight
+load requirements and against the thermal and mechanical loads from the experiments inside, while
+the team finalizes the remaining requirements and the manufacturing plan.
+- Role/title: TODO
+- Tools: 3DEXPERIENCE, composite laminate analysis
+
+### Hypersonic panel-method solver (detail page)
+Developed for a university hypersonic design competition, Aug 2026 to present. Led aerodynamics
+development.
+- What it is: a panel-method aerodynamic solver that takes a surface mesh (STL) and returns force
+  and moment coefficients across Mach, angle of attack, altitude, and sideslip.
+- Method: exact tangent-cone and tangent-wedge shock theory on windward panels, Modified Newtonian
+  as a fallback where no attached shock exists, Prandtl-Meyer expansion on leeward panels,
+  line-of-sight shadowing, per-panel skin friction, base pressure from a separated-wake estimate.
+- Versions: original in MATLAB. A Python version with a local browser UI is in testing.
+- Verification: a 21-check automated suite. Shock tables agree with an independent Python
+  Taylor-Maccoll / oblique-shock solver within 0.083%. Prandtl-Meyer matches an independent
+  solver to 4e-8. Cruciform symmetry identity (yaw response to sideslip mirrors pitch response
+  to angle of attack) holds to 1e-9 without being enforced. A brute-force ray cast agrees with
+  the fast shadowing algorithm with zero mismatches.
+- Bug stories, written generically:
+  - A multi-body CAD export left a buried interior face that picked up stagnation pressure and
+    inflated axial force about 10x. It passed a naive watertightness check because each body
+    was closed on its own.
+  - Benchmarking against exact theory showed Modified Newtonian under-predicting normal force
+    by 16 to 44% on slender bodies, so the solver uses exact shock relations wherever they apply.
+- Validation against published open-literature data for standard shapes: IN PROGRESS. Show a
+  visible "Verification status" box listing what is checked and what is not.
+- AI disclosure, plain: developed with AI assistance, verified independently.
+- Allowed visuals: pipeline diagram, generic test bodies (cone, sphere-cone, invented
+  cone-cylinder-fin), validation plots vs exact theory and public data.
+- Solver in-browser demo: TODO decide (Pyodide, hosted, or screen recording).
+
+### Research-intelligence system for faculty funding (detail page, Fall 2026 to present)
+Edwardson School of Industrial Engineering, Purdue. In progress.
+Details pending approval. Render the body as a visible TODO. Do not write a description.
+
+### Little Blazer engine assembly
+Modeled and assembled a miniature engine in Siemens NX with GD&T annotation, validated the
+mechanism with NX motion simulation, and managed design iterations and part revisions in Aras PLM
+to mirror an industry product lifecycle workflow.
+- Course and semester: TODO. Render: TODO (user will supply).
+- Tools: Siemens NX, Aras PLM, GD&T
+
+## Research
+
+### Supersonic diamond airfoil (Jan to May 2025)
+Aerodynamics researcher, Purdue University. Tested a diamond airfoil in Purdue's Mach 2.4
+supersonic wind tunnel, computing lift and drag from measured shock angles and visualizing shock
+structure with schlieren imaging. Wrote MATLAB scripts for oblique shock and Prandtl-Meyer
+predictions and set up Ansys Fluent CFD. Theory, CFD, and experiment agreed within 1.7%.
+Presented at the Purdue Spring Undergraduate Research Conference.
+- Tools: MATLAB, Ansys Fluent, schlieren imaging, supersonic wind tunnel
+- Poster: /docs/diamond-airfoil-poster.pdf (user will supply)
+
+### Time-series database benchmarking for hypersonic flight data (Aug 2023 to May 2024)
+Undergraduate data science intern, Stratolaunch. Built a Linux-based benchmarking suite in Python
+and SQL to compare five database systems on query execution and data ingestion for hypersonic
+flight datasets. Recommended DolphinDB, which improved ingestion and query speeds by 64%, and
+presented the findings to Stratolaunch.
+- Tools: Python, SQL, SQLite, Pandas, Linux
+- Poster: TODO (render a visible placeholder, no file link yet)
+
+## Papers (coursework, labeled as such)
+Technical papers written for Purdue aerospace coursework. Compact list, not full cards.
+Order: turbopump, winglet vortices, hybrid-electric turbofan, UH-60A.
+1. Turbopump design and cavitation control in cryogenic rocket engines. Course/semester: TODO. My part: TODO.
+2. Visualization and analysis of trailing edge vortices to evaluate winglet effects. TODO, TODO.
+3. Hybrid-electric turbofan aircraft propulsion systems. TODO, TODO.
+4. Aerodynamics of the UH-60A helicopter. TODO, TODO.
+PDFs at /docs/<slug>.pdf (user will supply).
+
+## Experience
+
+### Research and Strategic Initiatives Analyst, Edwardson School of Industrial Engineering (Spring 2025 to present)
+One entry with three projects underneath.
+- U.S. News rankings analysis (Spring 2025). Analyzed 10 years of ranking data for the top 100
+  IE graduate programs across 50+ variables to find which factors move rank. Ran an independent
+  Power BI study on department head tenure versus ranking across the top 18 programs, with
+  regression and significance testing in R. Presented findings to the IE Advisory Council,
+  including department leadership and industry executives. Poster: /docs/ie-rankings-poster.pdf
+- Research complexity dashboard (Fall 2025). Built a data-driven way to measure the complexity of
+  research proposals and investigators from proposal data: investigator roles, duration, proposal
+  type, funding, submission activity, and award outcomes. Modeled it in Power BI with DAX,
+  aggregating proposal-level data by investigator into normalized 0 to 1 metrics, and tested
+  weighted scoring models for composite scores. Leadership feedback pushed the method toward
+  collaboration factors, like the number of investigators and participating units.
+  Poster: /docs/complexity-dashboard-poster.pdf
+- Research-intelligence system (Fall 2026 to present). Links to the detail page above.
+
+### GE Aerospace (Jun to Aug 2026)
+Test engineering intern, Component Test Enabling Hardware, Cincinnati, OH. Worked across three
+concurrent test programs in GE's Product Validation group. Designed the air supply piping for an
+R&D test rig through P&ID development, sized to operate from 90 down to 12 psig. Verified a
+ballistic test support structure with Ansys FEA followed by bolted-joint and weld hand
+calculations against the required impact load. Led fixture development to reproduce a field
+failure on a four-week timeline, running design and manufacturing in parallel.
+- Tools: Ansys, Siemens NX, Teamcenter, P&ID
+
+### StandardAero (May to Aug 2025)
+Component repair engineering intern, CFM56 engine line, Dallas, TX. Performed first article
+inspections for six new repairs, working with CNC machinists and CMM operators to set measurement
+procedures. Designed and procured five custom repair tools in Fusion 360, including a fixture that
+let a flange repair be drilled, reamed, and bushed with the engine still on its gantry.
+- Tools: Fusion 360, 3D printing, GD&T, FAI
+
+## Beyond engineering (separate page)
+- Baseball. Played my whole life through high school, until senior year. Now I follow it closely
+  as a Yankees fan. TODO: confirm wording.
+- DJing. I mix house music. Placeholder for a SoundCloud or Mixcloud embed (no set posted yet).
+- Photography. Aviation and travel photos from trips. Gallery of 9 to 12 images.
+  Photos go in src/assets/photos/ with EXIF/GPS stripped. Alt text required on every image.
+
+## Entry schema (content collections)
+title, org, role, dateStart, dateEnd (or "present"), status (optional: "In progress"),
+summary (1 sentence), body (markdown), tools (array), links (array of {label, href}),
+figure (optional {src, alt, caption}), section (project | research | experience).
+
+## Assets the user will add later
+Resume PDF, four posters, four papers, 9 to 12 photos, Little Blazer render.
+Until then each links to a visible TODO placeholder, not a broken link.
