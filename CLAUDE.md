@@ -45,5 +45,5 @@ Static site, deployed to GitHub Pages. Content lives in docs/content-brief.md.
 
 ## Workflow
 - Plan first for anything touching more than a couple of files.
-- Work on the `rebuild` branch. Small commits with clear messages.
+- Work on the `draft-1` branch. Small commits with clear messages.
 - Open a PR for big changes. Don't push to main without asking.
