@@ -1,0 +1,70 @@
+/*
+  Design tokens. Source of truth: .claude/skills/minimal/SKILL.md.
+  Light values are the skill's tokens. The skill defines no dark set, so the dark
+  values below are derived from it. Status colors that fail AA as text on the
+  surface (warning, success) are only used for borders/fills; text uses the
+  -text variants.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* fonts */
+  --font-body: 'Open Sans Variable', system-ui, sans-serif;
+  --font-display: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'Inconsolata Variable', ui-monospace, Menlo, Consolas, monospace;
+
+  /* spacing: 4/8/12/16/24/32 from the skill; section gaps are multiples of 32 */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-section: calc(var(--space-32) * 2);
+
+  /* type scale (desktop-first, ~1.25 ratio, steps down on small screens) */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+  --measure: 68ch;
+  --page-max: 72rem;
+
+  /* color: light (skill tokens) */
+  --color-surface: #F4F4F1;
+  --color-surface-raised: #FFFFFF;
+  --color-text: #0C0C09;
+  --color-text-muted: #55554E;
+  --color-rule: #0C0C09;
+  --color-rule-subtle: #D6D6D0;
+  --color-primary: #0C0C09;
+  --color-secondary: #312C85;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-success-text: #166534;
+  --color-warning-text: #92400E;
+  --color-danger-text: #B91C1C;
+  --color-focus: #312C85;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #121210;
+    --color-surface-raised: #1B1B18;
+    --color-text: #F4F4F1;
+    --color-text-muted: #A8A8A0;
+    --color-rule: #F4F4F1;
+    --color-rule-subtle: #36362F;
+    --color-primary: #F4F4F1;
+    --color-secondary: #A9A5F2;
+    --color-success-text: #4ADE80;
+    --color-warning-text: #FBBF24;
+    --color-danger-text: #F87171;
+    --color-focus: #A9A5F2;
+  }
+}
