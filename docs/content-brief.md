@@ -6,9 +6,12 @@ Unknown facts are marked TODO and must render as visible placeholders. Never inv
 ## Site goals
 - Recruiters (aerospace, propulsion, test, design) get the engineering story in 30 seconds.
 - Anyone who clicks through gets the full person: hobbies, photography, music.
-- Definition of done for draft 1: builds, deploys to GitHub Pages, every page below exists,
-  every entry uses the shared Entry component, all unknowns are visible TODO placeholders,
-  Playwright screenshots pass at 390 / 768 / 1440 px in light and dark.
+- Definition of done for draft 1: a green PR from draft-1 (CI builds, type-checks, checks links
+  and image metadata, and reports remaining TODOs), every page below exists, every entry uses the
+  shared Entry component, all unknowns are visible TODO placeholders, Playwright screenshots pass
+  at 390 / 768 / 1440 px in light and dark. Deploying to GitHub Pages comes after draft 1: the
+  deploy fails while any visible TODO remains, so each one is resolved or its entry is marked
+  draft: true first.
 
 ## Design direction
 - Signature element: a title block styled like the one on an engineering drawing
