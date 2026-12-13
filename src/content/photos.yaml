@@ -1,0 +1,10 @@
+# Photo gallery for Beyond engineering (9 to 12 photos).
+# Strip EXIF/GPS before adding a file to src/assets/photos/ (CI checks this):
+#   exiftool -all= -overwrite_original src/assets/photos/*.jpg
+# Each entry needs alt text. Example:
+# - id: example
+#   src: ../assets/photos/example.jpg
+#   alt: Describe what is in the photo
+#   caption: Optional caption
+#   order: 1
+[]

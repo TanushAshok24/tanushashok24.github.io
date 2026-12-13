@@ -1,6 +1,54 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+
+const page = await getEntry('pages', 'beyond');
+if (!page) throw new Error('Missing src/content/pages/beyond.md');
+const { Content } = await render(page);
+const photos = (await getCollection('photos')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
-<Base title="Beyond engineering" description="Outside engineering: aviation and travel photography, mixing house music, and baseball.">
-  <h1>Beyond engineering</h1>
+<Base title={page.data.title} description={page.data.description}>
+  <article class="beyond">
+    <h1>{page.data.title}</h1>
+    <div class="prose"><Content /></div>
+
+    {photos.length === 0 ? (
+      <p><Todo value="TODO: add 9 to 12 photos (EXIF stripped, alt text on each)" /></p>
+    ) : (
+      <ul class="gallery" aria-label="Photo gallery">
+        {photos.map((photo) => (
+          <li>
+            <figure>
+              <Image
+                src={photo.data.src}
+                alt={photo.data.alt}
+                widths={[400, 800, 1200]}
+                sizes="(min-width: 1024px) 22rem, (min-width: 768px) 45vw, 100vw"
+              />
+              {photo.data.caption && <figcaption>{photo.data.caption}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
 </Base>
+
+<style>
+  .beyond { display: grid; gap: var(--space-24); }
+  h1 { font-size: var(--text-3xl); }
+  .prose { max-width: var(--measure); }
+  .gallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-16);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
+  figure { margin: 0; display: grid; gap: var(--space-8); }
+  figure :global(img) { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+  figcaption { font-size: var(--text-sm); color: var(--color-text-muted); }
+</style>

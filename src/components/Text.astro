@@ -1,0 +1,14 @@
+---
+import Todo from './Todo.astro';
+
+interface Props {
+  value: string;
+}
+// A TODO anywhere in the value renders from "TODO" to the end as a placeholder,
+// e.g. "Purdue University, TODO: course".
+const { value } = Astro.props;
+const i = value.search(/\bTODO\b/);
+const before = i === -1 ? value : value.slice(0, i);
+const todo = i === -1 ? null : value.slice(i);
+---
+{before}{todo && <Todo value={todo} />}

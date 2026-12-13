@@ -1,6 +1,49 @@
 ---
+import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import { getVisible } from '../lib/entries';
+
+const about = await getEntry('pages', 'about');
+if (!about) throw new Error('Missing src/content/pages/about.md');
+const { Content: About } = await render(about);
+
+const sections = [
+  { id: 'projects', title: 'Projects', entries: await getVisible('projects') },
+  { id: 'research', title: 'Research', entries: await getVisible('research') },
+  {
+    id: 'papers',
+    title: 'Papers',
+    intro: 'Technical papers written for Purdue aerospace coursework.',
+    entries: await getVisible('papers'),
+    variant: 'compact' as const,
+  },
+  { id: 'experience', title: 'Experience', entries: await getVisible('experience') },
+];
 ---
-<Base description="Aerospace engineering student at Purdue: aerodynamics, propulsion, test and structural analysis. Projects, research, papers, and experience.">
-  <h1>Tanush Ashok</h1>
+<Base description={about.data.description}>
+  <TitleBlock />
+
+  <section class="about" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="visually-hidden">About</h2>
+    <div class="prose"><About /></div>
+  </section>
+
+  {sections.map((s) => (
+    <section class="section" id={s.id} aria-labelledby={`${s.id}-heading`}>
+      <h2 id={`${s.id}-heading`}>{s.title}</h2>
+      {s.intro && <p class="intro">{s.intro}</p>}
+      {s.entries.map((entry) => <Entry entry={entry} variant={s.variant ?? 'full'} />)}
+    </section>
+  ))}
 </Base>
+
+<style>
+  .about {
+    margin-top: var(--space-32);
+    max-width: var(--measure);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+  }
+</style>

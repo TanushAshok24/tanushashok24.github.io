@@ -1,0 +1,11 @@
+# Title block data. TODO values render as visible placeholders.
+tanush:
+  name: Tanush Ashok
+  discipline: B.S. Aerospace Engineering
+  school: Purdue University
+  graduation: May 2027
+  minor: "TODO: verify minor against resume"
+  focus: Aerodynamics, propulsion, test and structural analysis
+  email: "TODO: verify email"
+  linkedin: "TODO: verify LinkedIn URL"
+  resume: /docs/Tanush_Ashok_Resume.pdf

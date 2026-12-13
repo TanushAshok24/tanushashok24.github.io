@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import { getVisible } from '../../lib/entries';
+import { isTodo } from '../../lib/todo';
+
+export const getStaticPaths = (async () => {
+  const projects = await getVisible('projects');
+  return projects.filter((p) => p.data.detail).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const description = isTodo(entry.data.summary) ? entry.data.title : entry.data.summary;
+---
+<Base title={entry.data.title} description={description}>
+  <p class="back"><a href="/#projects">← All projects</a></p>
+  <Entry entry={entry} variant="detail" />
+</Base>
+
+<style>
+  .back {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-32);
+  }
+</style>
