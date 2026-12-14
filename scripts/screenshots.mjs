@@ -2,9 +2,12 @@
 /**
  * Visual check: screenshots every page at 390 / 768 / 1440 px in light and dark,
  * headless, from the built site in dist/. Fails on horizontal overflow, console
- * errors, failed requests, or images without alt text.
+ * errors, failed requests, images without alt text, or any text below WCAG AA
+ * 4.5:1 contrast (applied to all text, large or not). Reports the lowest contrast
+ * ratio and smallest font size per color scheme.
  *
  *   npm run build && npm run screenshots
+ *   SCREENSHOT_SCALE=2 npm run screenshots   # sharper images for people to look at
  *
  * Output goes to screenshots/ (gitignored). Needs a Chromium that matches the
  * pinned playwright version: `npx playwright install chromium` once, locally.
@@ -18,10 +21,13 @@ const DIST = path.resolve('dist');
 const OUT = path.resolve('screenshots');
 const WIDTHS = [390, 768, 1440];
 const SCHEMES = ['light', 'dark'];
+const SCALE = Number(process.env.SCREENSHOT_SCALE) || 1;
+const AA = 4.5;
 const PAGES = [
   ['home', '/'],
   ['beyond', '/beyond/'],
   ['solver', '/projects/hypersonic-panel-solver/'],
+  ['research-intelligence', '/projects/research-intelligence-system/'],
   ['404', '/this-page-does-not-exist/'],
 ];
 
@@ -53,6 +59,49 @@ const base = `http://127.0.0.1:${server.address().port}`;
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const problems = [];
+const audit = Object.fromEntries(SCHEMES.map((s) => [s, { contrast: null, font: null }]));
+
+/** In-page: every element with its own visible text -> color, effective background, size. */
+function measureText() {
+  const parse = (c) => {
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    return { r, g, b, a };
+  };
+  const lum = ({ r, g, b }) => {
+    const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const bgOf = (el) => {
+    for (let n = el; n; n = n.parentElement) {
+      const c = parse(getComputedStyle(n).backgroundColor);
+      if (c && c.a > 0) return c;
+    }
+    return { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!own) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || el.closest('.visually-hidden, .skip-link')) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+    const fg = parse(cs.color);
+    const bg = bgOf(el);
+    // Blend semi-transparent text over its background.
+    const mix = { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) };
+    const [l1, l2] = [lum(mix), lum(bg)].sort((a, b) => b - a);
+    out.push({
+      ratio: (l1 + 0.05) / (l2 + 0.05),
+      size: parseFloat(cs.fontSize),
+      text: [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim().slice(0, 50),
+      tag: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''),
+    });
+  }
+  return out;
+}
 
 try {
   for (const scheme of SCHEMES) {
@@ -61,7 +110,7 @@ try {
         viewport: { width, height: 900 },
         colorScheme: scheme,
         reducedMotion: 'reduce',
-        deviceScaleFactor: 1,
+        deviceScaleFactor: SCALE,
       });
       const page = await context.newPage();
       for (const [name, route] of PAGES) {
@@ -85,6 +134,13 @@ try {
         const noAlt = await page.locator('img:not([alt]), img[alt=""]').count();
         if (noAlt > 0) problems.push(`${tag}: ${noAlt} image(s) without alt text`);
 
+        for (const t of await page.evaluate(measureText)) {
+          const a = audit[scheme];
+          if (!a.contrast || t.ratio < a.contrast.ratio) a.contrast = { ...t, where: tag };
+          if (!a.font || t.size < a.font.size) a.font = { ...t, where: tag };
+          if (t.ratio < AA) problems.push(`${tag}: contrast ${t.ratio.toFixed(2)}:1 on ${t.tag} "${t.text}"`);
+        }
+
         await page.screenshot({ path: path.join(OUT, `${name}-${width}-${scheme}.png`), fullPage: true });
       }
       await context.close();
@@ -93,6 +149,13 @@ try {
 } finally {
   await browser.close();
   server.close();
+}
+
+for (const [scheme, a] of Object.entries(audit)) {
+  console.log(
+    `${scheme}: lowest contrast ${a.contrast.ratio.toFixed(2)}:1 (${a.contrast.tag} "${a.contrast.text}"), ` +
+      `smallest text ${a.font.size}px (${a.font.tag} "${a.font.text}")`,
+  );
 }
 
 const shots = PAGES.length * WIDTHS.length * SCHEMES.length;
