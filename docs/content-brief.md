@@ -18,13 +18,14 @@ Unknown facts are marked TODO and must render as visible placeholders. Never inv
   (name, discipline, school, focus, contact in ruled cells). Everything else stays quiet.
 - Polished means: a real type scale, consistent spacing, good image treatment for photos
   and posters. It does not mean gradients, card grids everywhere, or scroll animation.
-- Style skill: TODO (choose one from awesome-design-skills, minimal family).
+- Style skill: minimal (.claude/skills/minimal).
 
 ## Header and contact
 - Name: Tanush Ashok
-- B.S. Aerospace Engineering, Purdue University, May 2027. Minor: TODO verify against resume.
+- B.S. Aerospace Engineering, Purdue University, May 2027. No minor shown in the title block.
 - Focus: aerodynamics, propulsion, test and structural analysis
-- Contact: email TODO verify, LinkedIn TODO verify, resume PDF at /docs/Tanush_Ashok_Resume.pdf
+- Contact: tanush.ashok05@gmail.com, https://www.linkedin.com/in/tanush-ashok,
+  resume PDF at /docs/Tanush_Ashok_Resume.pdf
 
 ## About (home page, top)
 I'm an aerospace engineering student at Purdue, graduating May 2027. I got hooked early: the GE90
@@ -36,16 +37,19 @@ and hardware: getting a number, checking it by hand, and building the thing it's
 engineering, I'm usually behind a camera, mixing house music, or watching the Yankees.
 
 ## Home page sections, in order
-Projects, Research, Papers, Experience. Nav also links to "Beyond engineering".
+Projects, Experience, Research, Papers, with jump links to each under the title block.
+Nav also links to "Beyond engineering".
 
 ## Projects
 
 ### Purdue 1 experiment enclosure (in progress, Aug 2026 to present)
+Summary: Structural analysis of the composite enclosure that will carry experiments on Purdue 1.
 Purdue 1 is Purdue's all-Boilermaker suborbital research flight with Virgin Galactic, scheduled
 for 2027. I'm on the team designing the composite laminate enclosure that will house experiments
-on the flight. I'm running FEA in 3DEXPERIENCE to verify the box against Virgin Galactic's flight
-load requirements and against the thermal and mechanical loads from the experiments inside, while
-the team finalizes the remaining requirements and the manufacturing plan.
+on the flight. I completed the FEA of how the box mounts to the vehicle's rack under the mission's
+critical load cases, using 3DEXPERIENCE. The team is still finalizing the remaining requirements
+and the manufacturing plan.
+- No numbers, margins, or load values anywhere.
 - Role/title: TODO
 - Tools: 3DEXPERIENCE, composite laminate analysis
 
@@ -74,11 +78,21 @@ development.
 - AI disclosure, plain: developed with AI assistance, verified independently.
 - Allowed visuals: pipeline diagram, generic test bodies (cone, sphere-cone, invented
   cone-cylinder-fin), validation plots vs exact theory and public data.
-- Solver in-browser demo: TODO decide (Pyodide, hosted, or screen recording).
+- Solver in-browser demo: undecided (Pyodide, hosted, or screen recording). Kept as an HTML
+  comment in the content file, not rendered.
 
 ### Research-intelligence system for faculty funding (detail page, Fall 2026 to present)
-Edwardson School of Industrial Engineering, Purdue. In progress.
-Details pending approval. Render the body as a visible TODO. Do not write a description.
+Edwardson School of Industrial Engineering, Purdue. In progress. Approved by my supervisor.
+- Summary: AI-assisted pipeline that surfaces funding opportunities, policy changes, and research
+  developments for faculty.
+- Tools: Python, OpenAlex API, an AI model for keyword drafting
+- Body: The pipeline pulls publication data from the OpenAlex API and merges author records split
+  across multiple profiles. An AI model drafts keyword profiles for each researcher, Python scripts
+  check every phrase against the source text and flag generic terms, and a person reviews each list
+  before it's used. Federal opportunities come from a streaming parser I wrote for Grants.gov's
+  83,000-record XML extract, and a Python matcher scores them against the keyword lists.
+  I documented each decision and open question so the project runs on evidence, not on what
+  looked promising.
 
 ### Little Blazer engine assembly
 Modeled and assembled a miniature engine in Siemens NX with GD&T annotation, validated the
@@ -131,7 +145,9 @@ One entry with three projects underneath.
   weighted scoring models for composite scores. Leadership feedback pushed the method toward
   collaboration factors, like the number of investigators and participating units.
   Poster: /docs/complexity-dashboard-poster.pdf
-- Research-intelligence system (Fall 2026 to present). Links to the detail page above.
+- Research-intelligence system (Fall 2026 to present). Moved from analysis to building an
+  AI-assisted pipeline that surfaces funding opportunities, policy changes, and research
+  developments so faculty don't have to watch dozens of agency sites. Links to the detail page.
 
 ### GE Aerospace (Jun to Aug 2026)
 Test engineering intern, Component Test Enabling Hardware, Cincinnati, OH. Worked across three
@@ -149,17 +165,31 @@ procedures. Designed and procured five custom repair tools in Fusion 360, includ
 let a flange repair be drilled, reamed, and bushed with the engine still on its gantry.
 - Tools: Fusion 360, 3D printing, GD&T, FAI
 
+### Purdue Space Program (Aug 2023 to May 2024)
+Aerodynamics Engineer. Summary: Nose cone drag trade study and cross-team design coordination for a
+subsonic rocket. Aerodynamics engineer on a Purdue Space Program team building a subsonic hybrid
+propulsion rocket. Calculated drag coefficients in MATLAB across candidate nose cone shapes and
+selected a spherically blunted tangent ogive as the best option, then validated the design in
+OpenRocket. Coordinated the nose cone and body geometry with the propulsion, payload, and recovery
+teams, since each set hard constraints on volume, center of gravity, and access.
+- Tools: MATLAB, OpenRocket, Siemens NX
+
 ## Beyond engineering (separate page)
 - Baseball. Played my whole life through high school, until senior year. Now I follow it closely
-  as a Yankees fan. TODO: confirm wording.
-- DJing. I mix house music. Placeholder for a SoundCloud or Mixcloud embed (no set posted yet).
+  as a Yankees fan. (Wording to confirm; noted in an HTML comment, not rendered.)
+- DJing. I mix house music. SoundCloud or Mixcloud embed once a set is posted (HTML comment, not
+  rendered).
+- SMHclimate. Co-founded SMHclimate, a blog educating teens about climate change. It reached
+  20,000 website views and built a statewide audience. Tools: HTML, JavaScript, GitHub Pages.
 - Photography. Aviation and travel photos from trips. Gallery of 9 to 12 images.
   Photos go in src/assets/photos/ with EXIF/GPS stripped. Alt text required on every image.
 
 ## Entry schema (content collections)
 title, org, role, dateStart, dateEnd (or "present"), status (optional: "In progress"),
-summary (1 sentence), body (markdown), tools (array), links (array of {label, href}),
-figure (optional {src, alt, caption}), section (project | research | experience).
+summary (optional, 1 line; a skim that doesn't repeat the body, omitted if it can't add
+anything), body (markdown), tools (array), links (array of {label, href}),
+figure (optional {src, alt, caption}), section (project | research | paper | experience),
+draft (optional, hidden in production builds).
 
 ## Assets the user will add later
 Resume PDF, four posters, four papers, 9 to 12 photos, Little Blazer render.
