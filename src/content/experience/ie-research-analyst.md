@@ -4,15 +4,13 @@ org: Edwardson School of Industrial Engineering, Purdue University
 role: Research and Strategic Initiatives Analyst
 dateStart: Spring 2025
 dateEnd: present
-summary: Data analysis for school leadership, from rankings drivers to measuring research proposal complexity.
+summary: "Three projects: a rankings analysis, a research complexity dashboard, and an AI-assisted research-intelligence pipeline."
 tools: [Power BI, DAX, R]
 links:
   - label: Rankings poster
     href: /docs/ie-rankings-poster.pdf
   - label: Complexity dashboard poster
     href: /docs/complexity-dashboard-poster.pdf
-  - label: Research-intelligence system
-    href: /projects/research-intelligence-system
 ---
 
 ### U.S. News rankings analysis (Spring 2025)
@@ -33,4 +31,6 @@ participating units.
 
 ### Research-intelligence system (Fall 2026 to present)
 
-In progress.
+Moved from analysis to building an AI-assisted pipeline that surfaces funding opportunities, policy
+changes, and research developments so faculty don't have to watch dozens of agency sites.
+[Details on the research-intelligence system](/projects/research-intelligence-system)

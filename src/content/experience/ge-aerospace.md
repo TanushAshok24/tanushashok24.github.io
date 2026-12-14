@@ -4,7 +4,7 @@ org: GE Aerospace, Cincinnati, OH
 role: Component Test Enabling Hardware
 dateStart: 2026-06
 dateEnd: 2026-08
-summary: Worked across three concurrent test programs in GE's Product Validation group, from rig piping to FEA to failure-reproduction fixtures.
+summary: Three concurrent test programs in GE's Product Validation group.
 tools: [Ansys, Siemens NX, Teamcenter, P&ID]
 ---
 

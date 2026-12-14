@@ -5,7 +5,7 @@ role: Led aerodynamics development
 dateStart: 2026-08
 dateEnd: present
 status: In progress
-summary: A panel-method solver that takes a surface mesh and returns force and moment coefficients across Mach, angle of attack, altitude, and sideslip, checked against exact theory.
+summary: Panel-method hypersonic aerodynamics solver, checked by a 21-check suite against independent references.
 tools: [MATLAB, Python]
 order: 2
 detail: true
@@ -53,6 +53,4 @@ because each body was closed on its own.
 Newtonian under-predicting normal force by 16 to 44% on slender bodies, so the solver uses exact
 shock relations wherever they apply.
 
-## Demo
-
-TODO: decide on an in-browser demo (Pyodide, hosted, or screen recording).
+<!-- TODO: decide on an in-browser demo (Pyodide, hosted, or screen recording). -->

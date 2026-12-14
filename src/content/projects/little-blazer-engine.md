@@ -3,7 +3,6 @@ title: Little Blazer engine assembly
 org: "Purdue University, TODO: course"
 role: "TODO: role"
 dateStart: "TODO: semester"
-summary: Modeled and assembled a miniature engine in Siemens NX with GD&T and managed its revisions in Aras PLM.
 tools: [Siemens NX, Aras PLM, GD&T]
 links:
   - label: Render

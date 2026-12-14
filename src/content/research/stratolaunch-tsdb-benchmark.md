@@ -4,7 +4,7 @@ org: Stratolaunch
 role: Undergraduate data science intern
 dateStart: 2023-08
 dateEnd: 2024-05
-summary: Benchmarked five database systems on hypersonic flight datasets and recommended one that improved ingestion and query speeds by 64%.
+summary: Recommended DolphinDB, which improved ingestion and query speeds by 64%.
 tools: [Python, SQL, SQLite, Pandas, Linux]
 links:
   - label: Poster

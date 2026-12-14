@@ -11,7 +11,8 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { entry } = Astro.props;
-const description = isTodo(entry.data.summary) ? entry.data.title : entry.data.summary;
+const { summary, title } = entry.data;
+const description = summary && !isTodo(summary) ? summary : title;
 ---
 <Base title={entry.data.title} description={description}>
   <p class="back"><a href="/#projects">← All projects</a></p>

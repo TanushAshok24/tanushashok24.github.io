@@ -4,7 +4,7 @@ org: Purdue University
 role: Aerodynamics researcher
 dateStart: 2025-01
 dateEnd: 2025-05
-summary: Theory, CFD, and Mach 2.4 wind tunnel results for a diamond airfoil agreed within 1.7%.
+summary: Theory, CFD, and experiment agreed within 1.7%.
 tools: [MATLAB, Ansys Fluent, Schlieren imaging, Supersonic wind tunnel]
 links:
   - label: Poster

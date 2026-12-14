@@ -4,7 +4,6 @@ org: StandardAero, Dallas, TX
 role: CFM56 engine line
 dateStart: 2025-05
 dateEnd: 2025-08
-summary: Ran first article inspections for six new CFM56 repairs and designed five custom repair tools.
 tools: [Fusion 360, 3D printing, GD&T, FAI]
 ---
 

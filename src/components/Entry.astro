@@ -55,7 +55,7 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
       </p>
     </header>
 
-    {variant !== 'compact' && (
+    {variant !== 'compact' && d.summary && (
       <p class="summary"><Text value={d.summary} /></p>
     )}
 
