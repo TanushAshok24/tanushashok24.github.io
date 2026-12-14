@@ -6,6 +6,7 @@ dateStart: Spring 2025
 dateEnd: present
 summary: "Three projects: a rankings analysis, a research complexity dashboard, and an AI-assisted research-intelligence pipeline."
 tools: [Power BI, DAX, R]
+order: 4
 links:
   - label: Rankings poster
     href: /docs/ie-rankings-poster.pdf

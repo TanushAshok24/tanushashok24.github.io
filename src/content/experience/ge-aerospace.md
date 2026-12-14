@@ -6,6 +6,7 @@ dateStart: 2026-06
 dateEnd: 2026-08
 summary: Three concurrent test programs in GE's Product Validation group.
 tools: [Ansys, Siemens NX, Teamcenter, P&ID]
+order: 2
 ---
 
 Designed the air supply piping for an R&D test rig through P&ID development, sized to operate from

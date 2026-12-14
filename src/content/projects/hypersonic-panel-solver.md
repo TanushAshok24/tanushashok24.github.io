@@ -1,13 +1,13 @@
 ---
 title: Hypersonic panel-method solver
-org: University hypersonic design competition
-role: Led aerodynamics development
+org: Boiler Blackout, Purdue University
+role: Led development
 dateStart: 2026-08
 dateEnd: present
 status: In progress
-summary: Panel-method hypersonic aerodynamics solver, checked by a 21-check suite against independent references.
+summary: Panel-method solver that turns a surface mesh into force and moment coefficients across Mach, angle of attack, altitude, and sideslip.
 tools: [MATLAB, Python]
-order: 2
+order: 1
 detail: true
 verification:
   checked:

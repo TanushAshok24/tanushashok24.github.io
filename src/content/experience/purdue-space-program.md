@@ -6,6 +6,7 @@ dateStart: 2023-08
 dateEnd: 2024-05
 summary: Nose cone drag trade study and cross-team design coordination for a subsonic rocket.
 tools: [MATLAB, OpenRocket, Siemens NX]
+order: 5
 ---
 
 Aerodynamics engineer on a Purdue Space Program team building a subsonic hybrid propulsion rocket.

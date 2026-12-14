@@ -5,6 +5,7 @@ role: CFM56 engine line
 dateStart: 2025-05
 dateEnd: 2025-08
 tools: [Fusion 360, 3D printing, GD&T, FAI]
+order: 3
 ---
 
 Performed first article inspections for six new repairs, working with CNC machinists and CMM

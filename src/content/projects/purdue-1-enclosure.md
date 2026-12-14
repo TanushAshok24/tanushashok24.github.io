@@ -7,7 +7,7 @@ dateEnd: present
 status: In progress
 summary: Structural analysis of the composite enclosure that will carry experiments on Purdue 1.
 tools: [3DEXPERIENCE, Composite laminate analysis]
-order: 1
+order: 2
 ---
 
 Purdue 1 is Purdue's all-Boilermaker suborbital research flight with Virgin Galactic, scheduled
