@@ -17,13 +17,15 @@ links:
     href: /projects/hypersonic-panel-solver
 ---
 
-I led aerodynamics for Boiler Blackout, Purdue's team in a university hypersonic design
-competition, and owned the aerodynamic database every other subteam designed against.
+I led aerodynamics for Boiler Blackout, Purdue's team in the UCAH Undergraduate Hypersonic Flight
+Design Competition, and owned the aerodynamic database every other subteam designed against.
 
 Hypersonic analysis carries large modeling uncertainty, so I built the database from two
 independent panel-method solvers, CBAero and a MATLAB solver I wrote, to bracket it, then anchored
 the result to CFD. The anchoring used Euler solutions for forebody pressure and viscous solutions
-for skin friction. I documented a sensitivity study bracketing seven modeling choices, including
+for skin friction. A recomputed friction model reproduced every viscous case within 5.4%, and a
+held-out condition put the anchored table within 3% on lift and 8% on drag, where the unanchored
+panel method ran 25 to 37% low on drag. I documented a sensitivity study bracketing seven modeling choices, including
 boundary-layer state, friction model, wall temperature, and grid resolution.
 
 I also computed pitch, directional, and roll stability along the flown trajectory, and corrected
