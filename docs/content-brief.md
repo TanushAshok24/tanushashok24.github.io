@@ -23,24 +23,24 @@ Unknown facts are marked TODO and must render as visible placeholders. Never inv
 ## Header and contact
 - Name: Tanush Ashok
 - B.S. Aerospace Engineering, Purdue University, May 2027. No minor shown in the title block.
-- Focus: aerodynamics, propulsion, test and structural analysis
+- Focus: Aerodynamics, Hypersonics/Supersonics, Air-breathing Propulsion, Test, and Structural Analysis
 - Contact: tanush.ashok05@gmail.com, https://www.linkedin.com/in/tanush-ashok,
   resume PDF at /docs/Tanush_Ashok_Resume.pdf
 
 ## About (home page, top)
-I'm an aerospace engineering student at Purdue, graduating May 2027. I got hooked early: the GE90
-on the 777 was my favorite engine growing up, and watching Falcon 9 land made spaceflight feel
-like a problem you could iterate your way through. Since then I've worked on repair tooling for
-CFM56 engines at StandardAero, test hardware at GE Aerospace, a hypersonic aerodynamics solver,
-and an experiment enclosure for Purdue 1. The part I like most is the stretch between analysis
-and hardware: getting a number, checking it by hand, and building the thing it's for. Outside
-engineering, I'm usually behind a camera, mixing house music, or watching the Yankees.
+I'm an aerospace engineering student at Purdue, graduating May 2027. I've worked on repair
+tooling for CFM56 engines at StandardAero, test hardware at GE Aerospace, design and
+aerodynamics for a hypersonic glide vehicle, and an experiment enclosure for Purdue 1.
+Outside engineering, I'm usually behind a camera, mixing house music, or watching Yankees
+baseball.
 
 ## Home page sections, in order
 Projects, Experience, Research, Papers, with jump links to each under the title block.
 Nav also links to "Beyond engineering".
 
 ## Projects
+Order: Hypersonic panel-method solver, Purdue 1 experiment enclosure, Research-intelligence
+system, Little Blazer.
 
 ### Purdue 1 experiment enclosure (in progress, Aug 2026 to present)
 Summary: Structural analysis of the composite enclosure that will carry experiments on Purdue 1.
@@ -56,6 +56,10 @@ and the manufacturing plan.
 ### Hypersonic panel-method solver (detail page)
 Developed for a university hypersonic design competition, Aug 2026 to present. Led aerodynamics
 development.
+- Card: summary describes the tool only ("Panel-method solver that turns a surface mesh into force
+  and moment coefficients across Mach, angle of attack, altitude, and sideslip."). Org: Boiler
+  Blackout, Purdue University. Role: Led development. The Boiler Blackout experience entry
+  carries the team role and context.
 - What it is: a panel-method aerodynamic solver that takes a surface mesh (STL) and returns force
   and moment coefficients across Mach, angle of attack, altitude, and sideslip.
 - Method: exact tangent-cone and tangent-wedge shock theory on windward panels, Modified Newtonian
@@ -130,6 +134,28 @@ Order: turbopump, winglet vortices, hybrid-electric turbofan, UH-60A.
 PDFs at /docs/<slug>.pdf (user will supply).
 
 ## Experience
+Order: Boiler Blackout, GE Aerospace, StandardAero, Research and Strategic Initiatives Analyst,
+Purdue Space Program.
+
+### Boiler Blackout, Purdue University (Aug 2026 to present, in progress)
+Responsible Engineer, Aerodynamics. Summary: Owned the aerodynamic database behind Purdue's entry
+in a national undergraduate hypersonic flight design competition.
+I led aerodynamics for Boiler Blackout, Purdue's team in a university hypersonic design
+competition, and owned the aerodynamic database every other subteam designed against.
+Hypersonic analysis carries large modeling uncertainty, so I built the database from two
+independent panel-method solvers, CBAero and a MATLAB solver I wrote, to bracket it, then anchored
+the result to CFD. The anchoring used Euler solutions for forebody pressure and viscous solutions
+for skin friction. I documented a sensitivity study bracketing seven modeling choices, including
+boundary-layer state, friction model, wall temperature, and grid resolution.
+I also computed pitch, directional, and roll stability along the flown trajectory, and corrected
+the team's static margin definition to normalize by mean aerodynamic chord and reference the
+aerodynamic center after a teammate flagged the inconsistency.
+On the team side, I wrote our Rapid Iteration Design Process, the workflow that let four subteams
+cycle through design iterations, and made sure each subteam understood its own role and its
+handoffs to the others.
+- Tools: CBAero, FUN3D, MATLAB, Python
+- Figure: Rapid Iteration Design Process chart (user will supply; TODO placeholder until then)
+- Links to the Hypersonic panel-method solver page.
 
 ### Research and Strategic Initiatives Analyst, Edwardson School of Industrial Engineering (Spring 2025 to present)
 One entry with three projects underneath.
