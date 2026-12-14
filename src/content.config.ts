@@ -31,7 +31,8 @@ const entrySchema = (section: Section) => ({ image }: SchemaContext) =>
     // Omit for single-point dates (a paper's semester).
     dateEnd: z.union([date, z.literal('present')]).optional(),
     status: z.string().optional(),
-    summary: z.string().min(1),
+    /** One-line skim that adds to the body. Omit it rather than repeat the body. */
+    summary: z.string().min(1).optional(),
     tools: z.array(z.string()).default([]),
     links: z.array(link).default([]),
     figure: z
@@ -77,10 +78,9 @@ const profile = defineCollection({
     discipline: z.string(),
     school: z.string(),
     graduation: z.string(),
-    minor: z.string(),
     focus: z.string(),
-    email: z.string(),
-    linkedin: z.string(),
+    email: z.email().or(z.string().regex(/^TODO\b/)),
+    linkedin: z.url().or(z.string().regex(/^TODO\b/)),
     resume: z.string(),
   }),
 });

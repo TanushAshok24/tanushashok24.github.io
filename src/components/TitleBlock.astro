@@ -4,7 +4,6 @@
  * Name, discipline, school, focus, and contact in ruled cells.
  */
 import { getEntry } from 'astro:content';
-import Text from './Text.astro';
 import Todo from './Todo.astro';
 import { resolveLink } from '../lib/links';
 import { isTodo } from '../lib/todo';
@@ -31,10 +30,6 @@ const resume = await resolveLink('Résumé (PDF)', p.resume);
     <span class="label">School</span>
     <span class="value">{p.school}</span>
   </div>
-  <div class="cell minor">
-    <span class="label">Minor</span>
-    <span class="value"><Text value={p.minor} /></span>
-  </div>
   <div class="cell focus">
     <span class="label">Focus</span>
     <span class="value">{p.focus}</span>
@@ -43,7 +38,7 @@ const resume = await resolveLink('Résumé (PDF)', p.resume);
     <span class="label">Contact</span>
     <ul class="value">
       <li>{isTodo(p.email) ? <Todo value={p.email} /> : <a href={`mailto:${p.email}`}>{p.email}</a>}</li>
-      <li>{isTodo(p.linkedin) ? <Todo value={p.linkedin} /> : <a href={p.linkedin} rel="noopener">LinkedIn</a>}</li>
+      <li>{isTodo(p.linkedin) ? <Todo value={p.linkedin} /> : <a href={p.linkedin} rel="noopener">{p.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a>}</li>
       <li>
         {resume.kind === 'link' ? <a href={resume.href}>{resume.label}</a>
           : resume.kind === 'todo' ? <span>Résumé: <Todo value={resume.note} /></span> : null}
@@ -70,7 +65,7 @@ const resume = await resolveLink('Résumé (PDF)', p.resume);
     min-width: 0;
   }
   @media (max-width: 767px) {
-    .name, .focus, .contact { grid-column: 1 / -1; }
+    .name, .school, .focus, .contact { grid-column: 1 / -1; }
   }
 
   @media (min-width: 768px) {
@@ -78,14 +73,13 @@ const resume = await resolveLink('Résumé (PDF)', p.resume);
       grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
       grid-template-areas:
         'name discipline grad'
-        'name school     minor'
+        'name school     school'
         'focus focus     contact';
     }
     .name { grid-area: name; align-content: space-between; }
     .discipline { grid-area: discipline; }
     .grad { grid-area: grad; }
     .school { grid-area: school; }
-    .minor { grid-area: minor; }
     .focus { grid-area: focus; }
     .contact { grid-area: contact; }
   }
