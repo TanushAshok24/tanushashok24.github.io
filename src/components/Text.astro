@@ -6,7 +6,8 @@ interface Props {
 }
 // A TODO anywhere in the value renders from "TODO" to the end as a placeholder,
 // e.g. "Purdue University, TODO: course".
-const { value } = Astro.props;
+// Curly apostrophes, to match markdown bodies (which get smart punctuation).
+const value = Astro.props.value.replace(/(\w)'(\w)/g, '$1\u2019$2');
 const i = value.search(/\bTODO\b/);
 const before = i === -1 ? value : value.slice(0, i);
 const todo = i === -1 ? null : value.slice(i);

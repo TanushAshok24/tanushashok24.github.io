@@ -11,6 +11,7 @@ import { render } from 'astro:content';
 import DateRange from './DateRange.astro';
 import LinkList from './LinkList.astro';
 import Text from './Text.astro';
+import Todo from './Todo.astro';
 import VerificationStatus from './VerificationStatus.astro';
 import { detailHref, type Entry } from '../lib/entries';
 import { isTodo } from '../lib/todo';
@@ -71,7 +72,13 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
 
     {variant !== 'compact' && d.figure && (
       <figure>
-        <Image src={d.figure.src} alt={d.figure.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 46rem, 100vw" />
+        {typeof d.figure.src === 'string' ? (
+          <div class="figure-placeholder" role="img" aria-label={d.figure.alt}>
+            <Todo value={d.figure.src} />
+          </div>
+        ) : (
+          <Image src={d.figure.src} alt={d.figure.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 46rem, 100vw" />
+        )}
         {d.figure.caption && <figcaption>{d.figure.caption}</figcaption>}
       </figure>
     )}
@@ -99,6 +106,7 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
 <style>
   .entry {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-8) var(--space-32);
     padding-block: var(--space-24);
     border-top: 1px solid var(--color-rule-subtle);
@@ -167,4 +175,13 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
   figure { margin: 0; display: grid; gap: var(--space-8); }
   figure :global(img) { border: 1px solid var(--color-rule-subtle); }
   figcaption { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .figure-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 7;
+    min-width: 0;
+    padding: var(--space-16);
+    border: 1px dashed var(--color-rule-subtle);
+    text-align: center;
+  }
 </style>

@@ -37,7 +37,8 @@ const entrySchema = (section: Section) => ({ image }: SchemaContext) =>
     links: z.array(link).default([]),
     figure: z
       .object({
-        src: image(),
+        // An image path, or TODO while the image hasn't been supplied (renders a placeholder).
+        src: z.union([z.string().regex(/^TODO\b/), image()]),
         alt: z.string().min(1, 'Every image needs alt text'),
         caption: z.string().optional(),
       })
