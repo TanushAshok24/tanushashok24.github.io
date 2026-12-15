@@ -50,6 +50,8 @@
   --color-warning-text: #92400E;
   --color-danger-text: #B91C1C;
   --color-focus: #312C85;
+  /* Figures (charts, PDFs rendered as images) keep a white page in both modes. */
+  --color-figure-bg: #FFFFFF;
 }
 
 @media (prefers-color-scheme: dark) {

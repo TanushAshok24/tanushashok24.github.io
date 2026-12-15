@@ -3,7 +3,7 @@
  * The one shared entry component.
  * - full:    home page card-less row (dates | content). Detail entries show their
  *            summary and a link instead of the body.
- * - compact: one-line row for papers.
+ * - compact: short row for papers (no body, tools, or figure).
  * - detail:  the top of a detail page, with the full body and verification box.
  */
 import { Image } from 'astro:assets';
@@ -25,7 +25,9 @@ const { entry, variant = 'full' } = Astro.props;
 const d = entry.data;
 const showBody = variant === 'detail' || (variant === 'full' && !d.detail);
 const { Content } = showBody ? await render(entry) : { Content: null };
-const showRole = d.role.trim() !== d.title.trim();
+const showRole = !!d.role && d.role.trim() !== d.title.trim();
+const fig = d.figure;
+const figIsSvg = fig && typeof fig.src !== 'string' && fig.src.format === 'svg';
 const TitleTag = variant === 'detail' ? 'h1' : 'h3';
 const titleId = `entry-${entry.collection}-${entry.id}`;
 ---
@@ -47,16 +49,22 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
       </TitleTag>
       <p class="meta">
         <Text value={d.org} />
-        {showRole && (
+        {showRole && d.role && (
           <>
             <span class="sep" aria-hidden="true"> · </span>
             <Text value={d.role} />
           </>
         )}
+        {d.kind && (
+          <>
+            <span class="sep" aria-hidden="true"> · </span>
+            {d.kind}
+          </>
+        )}
       </p>
     </header>
 
-    {variant !== 'compact' && d.summary && (
+    {d.summary && (
       <p class="summary"><Text value={d.summary} /></p>
     )}
 
@@ -70,16 +78,31 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
       </div>
     )}
 
-    {variant !== 'compact' && d.figure && (
+    {variant !== 'compact' && fig && (
       <figure>
-        {typeof d.figure.src === 'string' ? (
-          <div class="figure-placeholder" role="img" aria-label={d.figure.alt}>
-            <Todo value={d.figure.src} />
+        {typeof fig.src === 'string' ? (
+          <div class="figure-placeholder" role="img" aria-label={fig.alt}>
+            <Todo value={fig.src} />
           </div>
         ) : (
-          <Image src={d.figure.src} alt={d.figure.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 46rem, 100vw" />
+          <div
+            class:list={['figure-frame', { 'figure-frame--scroll': fig.minWidth }]}
+            style={fig.minWidth ? `--fig-min: ${fig.minWidth}px` : undefined}
+            {...(fig.minWidth ? { tabindex: 0, role: 'region', 'aria-label': `${fig.caption ?? 'Figure'} (scrolls sideways on small screens)` } : {})}
+          >
+            {figIsSvg ? (
+              <img src={fig.src.src} width={fig.src.width} height={fig.src.height} alt={fig.alt} loading="lazy" decoding="async" />
+            ) : (
+              <Image src={fig.src} alt={fig.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 46rem, 100vw" />
+            )}
+          </div>
         )}
-        {d.figure.caption && <figcaption>{d.figure.caption}</figcaption>}
+        {(fig.caption || fig.link) && (
+          <figcaption>
+            {fig.caption && <span>{fig.caption}</span>}
+            {fig.link && <LinkList links={[fig.link]} />}
+          </figcaption>
+        )}
       </figure>
     )}
 
@@ -173,8 +196,21 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
   .more { font-size: var(--text-sm); }
 
   figure { margin: 0; display: grid; gap: var(--space-8); }
-  figure :global(img) { border: 1px solid var(--color-rule-subtle); }
-  figcaption { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .figure-frame { border: 1px solid var(--color-rule-subtle); }
+  figcaption {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-16);
+    justify-content: space-between;
+  }
+  .figure-frame :global(img) { width: 100%; height: auto; background: var(--color-figure-bg); }
+  /* Narrow screens: keep the figure legible and let it scroll instead of shrinking. */
+  @media (max-width: 767px) {
+    .figure-frame--scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+    .figure-frame--scroll :global(img) { min-width: var(--fig-min); }
+  }
   .figure-placeholder {
     display: grid;
     place-items: center;

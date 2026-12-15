@@ -26,7 +26,10 @@ const entrySchema = (section: Section) => ({ image }: SchemaContext) =>
   z.object({
     title: z.string().min(1),
     org: z.string().min(1),
-    role: z.string().min(1),
+    /** Omit when there is no role to state (e.g. a group paper). */
+    role: z.string().min(1).optional(),
+    /** Kind of work, e.g. "Group lab report". Shown after org. */
+    kind: z.string().min(1).optional(),
     dateStart: date,
     // Omit for single-point dates (a paper's semester).
     dateEnd: z.union([date, z.literal('present')]).optional(),
@@ -41,6 +44,10 @@ const entrySchema = (section: Section) => ({ image }: SchemaContext) =>
         src: z.union([z.string().regex(/^TODO\b/), image()]),
         alt: z.string().min(1, 'Every image needs alt text'),
         caption: z.string().optional(),
+        /** Link shown under the figure, e.g. the full-size PDF. Missing files render as TODO. */
+        link: link.optional(),
+        /** Below 768 px the image keeps this width (px) and scrolls sideways instead of shrinking. */
+        minWidth: z.number().int().positive().optional(),
       })
       .optional(),
     section: z.literal(section).default(section),
