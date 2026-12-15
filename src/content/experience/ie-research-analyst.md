@@ -7,11 +7,6 @@ dateEnd: present
 summary: "Three projects: a rankings analysis, a research complexity dashboard, and an AI-assisted research-intelligence pipeline."
 tools: [Power BI, DAX, R]
 order: 4
-links:
-  - label: Rankings poster
-    href: /docs/ie-rankings-poster.pdf
-  - label: Complexity dashboard poster
-    href: /docs/complexity-dashboard-poster.pdf
 ---
 
 ### U.S. News rankings analysis (Spring 2025)
@@ -29,6 +24,9 @@ outcomes. Modeled it in Power BI with DAX, aggregating proposal-level data by in
 normalized 0 to 1 metrics, and tested weighted scoring models for composite scores. Leadership
 feedback pushed the method toward collaboration factors, like the number of investigators and
 participating units.
+
+Presented at the 2026 Spring Undergraduate Research Conference.
+[Poster (PDF)](/docs/complexity-dashboard-poster.pdf)
 
 ### Research-intelligence system (Fall 2026 to present)
 

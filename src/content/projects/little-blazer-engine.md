@@ -3,9 +3,6 @@ title: Little Blazer engine assembly
 org: Purdue MFET 16300, Graphical Communication and Spatial Analysis
 dateStart: Fall 2024
 tools: [Siemens NX, Aras PLM, GD&T]
-links:
-  - label: Render
-    href: "TODO: add Little Blazer render"
 order: 4
 ---
 
