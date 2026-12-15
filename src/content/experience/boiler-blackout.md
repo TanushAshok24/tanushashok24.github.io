@@ -9,7 +9,8 @@ summary: Owned the aerodynamic database behind Purdue's entry in a national unde
 tools: [CBAero, FUN3D, MATLAB, Python]
 order: 1
 figure:
-  src: "TODO: add Rapid Iteration Design Process chart"
+  src: ../../assets/figures/rapid-iteration-design-process.svg
+  minWidth: 1100
   alt: "Flowchart of a rapid design iteration: geometry, coefficient database, and trajectory feed four parallel analysis workstreams (GNC, structures, aerothermal, aerodynamics) into a design review gate."
   caption: Rapid Iteration Design Process
   link:

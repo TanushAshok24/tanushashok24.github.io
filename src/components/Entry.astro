@@ -15,6 +15,7 @@ import Todo from './Todo.astro';
 import VerificationStatus from './VerificationStatus.astro';
 import { detailHref, type Entry } from '../lib/entries';
 import { isTodo } from '../lib/todo';
+import { resolveLink } from '../lib/links';
 
 interface Props {
   entry: Entry;
@@ -28,6 +29,9 @@ const { Content } = showBody ? await render(entry) : { Content: null };
 const showRole = !!d.role && d.role.trim() !== d.title.trim();
 const fig = d.figure;
 const figIsSvg = fig && typeof fig.src !== 'string' && fig.src.format === 'svg';
+// When the figure has a full-size link that exists, the image itself opens it too.
+const figLink = fig?.link ? await resolveLink(fig.link.label, fig.link.href) : null;
+const figHref = figLink?.kind === 'link' ? figLink.href : null;
 const TitleTag = variant === 'detail' ? 'h1' : 'h3';
 const titleId = `entry-${entry.collection}-${entry.id}`;
 ---
@@ -90,10 +94,18 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
             style={fig.minWidth ? `--fig-min: ${fig.minWidth}px` : undefined}
             {...(fig.minWidth ? { tabindex: 0, role: 'region', 'aria-label': `${fig.caption ?? 'Figure'} (scrolls sideways on small screens)` } : {})}
           >
-            {figIsSvg ? (
+            {figHref ? (
+              <a href={figHref} class="figure-link">
+                {figIsSvg ? (
+                  <img src={fig.src.src} width={fig.src.width} height={fig.src.height} alt={fig.alt} loading="lazy" decoding="async" />
+                ) : (
+                  <Image src={fig.src} alt={fig.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 56rem, 100vw" />
+                )}
+              </a>
+            ) : figIsSvg ? (
               <img src={fig.src.src} width={fig.src.width} height={fig.src.height} alt={fig.alt} loading="lazy" decoding="async" />
             ) : (
-              <Image src={fig.src} alt={fig.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 46rem, 100vw" />
+              <Image src={fig.src} alt={fig.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 56rem, 100vw" />
             )}
           </div>
         )}
@@ -168,8 +180,9 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
   .what {
     display: grid;
     gap: var(--space-12);
-    max-width: var(--measure);
   }
+  /* Text keeps a readable measure; figures may use the full column. */
+  .what > :not(figure) { max-width: var(--measure); }
   .entry--detail .what { max-width: 46rem; gap: var(--space-24); }
 
   .title { font-size: var(--text-lg); font-weight: 650; }
@@ -197,6 +210,7 @@ const titleId = `entry-${entry.collection}-${entry.id}`;
 
   figure { margin: 0; display: grid; gap: var(--space-8); }
   .figure-frame { border: 1px solid var(--color-rule-subtle); }
+  .figure-link { display: block; cursor: zoom-in; }
   figcaption {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
