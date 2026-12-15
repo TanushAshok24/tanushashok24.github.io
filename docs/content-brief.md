@@ -103,7 +103,7 @@ Modeled and assembled a miniature engine in Siemens NX with GD&T annotation, val
 mechanism with NX motion simulation, and managed design iterations and part revisions in Aras PLM
 to mirror an industry product lifecycle workflow.
 - Course: Purdue MFET 16300, Graphical Communication and Spatial Analysis. Fall 2024.
-- Role: TODO. Render: TODO (user will supply).
+- No role field. Render: TODO (user will supply).
 - Tools: Siemens NX, Aras PLM, GD&T
 
 ## Research
