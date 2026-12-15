@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <section class="not-found">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p>That address doesn't match anything here.</p>
+    <p><a href="/">Back to the home page</a></p>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: var(--space-16);
+    max-width: var(--measure);
+    padding-block: var(--space-section);
+  }
+  .code {
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+  }
+  h1 { font-size: var(--text-3xl); }
+</style>

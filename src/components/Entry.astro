@@ -1,0 +1,237 @@
+---
+/**
+ * The one shared entry component.
+ * - full:    home page card-less row (dates | content). Detail entries show their
+ *            summary and a link instead of the body.
+ * - compact: short row for papers (no body, tools, or figure).
+ * - detail:  the top of a detail page, with the full body and verification box.
+ */
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import DateRange from './DateRange.astro';
+import LinkList from './LinkList.astro';
+import Text from './Text.astro';
+import Todo from './Todo.astro';
+import VerificationStatus from './VerificationStatus.astro';
+import { detailHref, type Entry } from '../lib/entries';
+import { isTodo } from '../lib/todo';
+import { resolveLink } from '../lib/links';
+
+interface Props {
+  entry: Entry;
+  variant?: 'full' | 'compact' | 'detail';
+}
+
+const { entry, variant = 'full' } = Astro.props;
+const d = entry.data;
+const showBody = variant === 'detail' || (variant === 'full' && !d.detail);
+const { Content } = showBody ? await render(entry) : { Content: null };
+const showRole = !!d.role && d.role.trim() !== d.title.trim();
+const fig = d.figure;
+const figIsSvg = fig && typeof fig.src !== 'string' && fig.src.format === 'svg';
+// When the figure has a full-size link that exists, the image itself opens it too.
+const figLink = fig?.link ? await resolveLink(fig.link.label, fig.link.href) : null;
+const figHref = figLink?.kind === 'link' ? figLink.href : null;
+const TitleTag = variant === 'detail' ? 'h1' : 'h3';
+const titleId = `entry-${entry.collection}-${entry.id}`;
+---
+<article class:list={['entry', `entry--${variant}`]} aria-labelledby={titleId} data-section={d.section}>
+  <div class="when">
+    <DateRange start={d.dateStart} end={d.dateEnd} />
+    {(d.status || d.draft) && (
+      <span class="badges">
+        {d.status && <span class="badge">{d.status}</span>}
+        {d.draft && <span class="badge badge--draft">Draft</span>}
+      </span>
+    )}
+  </div>
+
+  <div class="what">
+    <header>
+      <TitleTag id={titleId} class="title">
+        {variant === 'full' && d.detail ? <a href={detailHref(entry)}>{d.title}</a> : d.title}
+      </TitleTag>
+      <p class="meta">
+        <Text value={d.org} />
+        {showRole && d.role && (
+          <>
+            <span class="sep" aria-hidden="true"> · </span>
+            <Text value={d.role} />
+          </>
+        )}
+        {d.kind && (
+          <>
+            <span class="sep" aria-hidden="true"> · </span>
+            {d.kind}
+          </>
+        )}
+      </p>
+    </header>
+
+    {d.summary && (
+      <p class="summary"><Text value={d.summary} /></p>
+    )}
+
+    {variant === 'detail' && d.verification && (
+      <VerificationStatus checked={d.verification.checked} pending={d.verification.pending} />
+    )}
+
+    {Content && (
+      <div class="prose">
+        <Content />
+      </div>
+    )}
+
+    {variant !== 'compact' && fig && (
+      <figure>
+        {typeof fig.src === 'string' ? (
+          <div class="figure-placeholder" role="img" aria-label={fig.alt}>
+            <Todo value={fig.src} />
+          </div>
+        ) : (
+          <div
+            class:list={['figure-frame', { 'figure-frame--scroll': fig.minWidth }]}
+            style={fig.minWidth ? `--fig-min: ${fig.minWidth}px` : undefined}
+            {...(fig.minWidth ? { tabindex: 0, role: 'region', 'aria-label': `${fig.caption ?? 'Figure'} (scrolls sideways on small screens)` } : {})}
+          >
+            {figHref ? (
+              <a href={figHref} class="figure-link">
+                {figIsSvg ? (
+                  <img src={fig.src.src} width={fig.src.width} height={fig.src.height} alt={fig.alt} loading="lazy" decoding="async" />
+                ) : (
+                  <Image src={fig.src} alt={fig.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 56rem, 100vw" />
+                )}
+              </a>
+            ) : figIsSvg ? (
+              <img src={fig.src.src} width={fig.src.width} height={fig.src.height} alt={fig.alt} loading="lazy" decoding="async" />
+            ) : (
+              <Image src={fig.src} alt={fig.alt} widths={[480, 960, 1440]} sizes="(min-width: 768px) 56rem, 100vw" />
+            )}
+          </div>
+        )}
+        {(fig.caption || fig.link) && (
+          <figcaption>
+            {fig.caption && <span>{fig.caption}</span>}
+            {fig.link && <LinkList links={[fig.link]} />}
+          </figcaption>
+        )}
+      </figure>
+    )}
+
+    {variant !== 'compact' && d.tools.length > 0 && (
+      <p class="tools">
+        <span class="visually-hidden">Tools: </span>
+        {d.tools.map((t, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true"> / </span>}
+            <span>{isTodo(t) ? <Text value={t} /> : t}</span>
+          </>
+        ))}
+      </p>
+    )}
+
+    {variant === 'full' && d.detail && (
+      <p class="more"><a href={detailHref(entry)}>Details<span class="visually-hidden"> on {d.title}</span> →</a></p>
+    )}
+
+    <LinkList links={d.links} />
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8) var(--space-32);
+    padding-block: var(--space-24);
+    border-top: 1px solid var(--color-rule-subtle);
+  }
+  @media (min-width: 768px) {
+    .entry { grid-template-columns: 11rem minmax(0, 1fr); }
+  }
+  .entry--compact { padding-block: var(--space-16); }
+  .entry--detail { border-top: 0; padding-top: 0; }
+
+  .when {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    align-items: baseline;
+  }
+  @media (min-width: 768px) {
+    .when { flex-direction: column; gap: var(--space-4); padding-top: 0.2em; }
+  }
+  .badges { display: flex; gap: var(--space-8); }
+  .badge {
+    border: 1px solid var(--color-rule-subtle);
+    padding: 0 var(--space-8);
+    font-size: 0.8125rem;
+    color: var(--color-text);
+  }
+  .badge--draft {
+    border-style: dashed;
+    border-color: var(--color-warning);
+    color: var(--color-warning-text);
+  }
+
+  .what {
+    display: grid;
+    gap: var(--space-12);
+  }
+  /* Text keeps a readable measure; figures may use the full column. */
+  .what > :not(figure) { max-width: var(--measure); }
+  .entry--detail .what { max-width: 46rem; gap: var(--space-24); }
+
+  .title { font-size: var(--text-lg); font-weight: 650; }
+  .entry--compact .title { font-size: var(--text-base); font-weight: 600; }
+  .entry--detail .title { font-size: var(--text-3xl); font-weight: 700; }
+  .title a { color: inherit; text-decoration-color: var(--color-rule-subtle); }
+  .title a:hover { text-decoration-color: currentColor; }
+
+  .meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    margin-top: var(--space-4);
+  }
+  .entry--detail .meta { font-size: var(--text-base); margin-top: var(--space-8); }
+
+  .summary { font-size: var(--text-base); }
+  .entry--detail .summary { font-size: var(--text-lg); }
+
+  .tools {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .more { font-size: var(--text-sm); }
+
+  figure { margin: 0; display: grid; gap: var(--space-8); }
+  .figure-frame { border: 1px solid var(--color-rule-subtle); }
+  .figure-link { display: block; cursor: zoom-in; }
+  figcaption {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-16);
+    justify-content: space-between;
+  }
+  .figure-frame :global(img) { width: 100%; height: auto; background: var(--color-figure-bg); }
+  /* Narrow screens: keep the figure legible and let it scroll instead of shrinking. */
+  @media (max-width: 767px) {
+    .figure-frame--scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+    .figure-frame--scroll :global(img) { min-width: var(--fig-min); }
+  }
+  .figure-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 7;
+    min-width: 0;
+    padding: var(--space-16);
+    border: 1px dashed var(--color-rule-subtle);
+    text-align: center;
+  }
+</style>

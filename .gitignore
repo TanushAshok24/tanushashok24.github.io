@@ -1,0 +1,20 @@
+# dependencies (root and any skill folders)
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# Playwright: browser downloads, screenshots, reports
+screenshots/
+test-results/
+playwright-report/
+playwright-artifacts/
+playwright-tests/
+ms-playwright/
+.cache/ms-playwright/
+
+# env and OS junk
+.env
+.env.*
+.DS_Store

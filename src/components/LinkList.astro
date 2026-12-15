@@ -1,0 +1,36 @@
+---
+import Todo from './Todo.astro';
+import { resolveLink } from '../lib/links';
+
+interface Props {
+  links: { label: string; href: string }[];
+}
+const resolved = (await Promise.all(Astro.props.links.map((l) => resolveLink(l.label, l.href)))).filter(
+  (l) => l.kind !== 'hidden',
+);
+---
+{resolved.length > 0 && (
+  <ul class="links">
+    {resolved.map((l) => (
+      <li>
+        {l.kind === 'link' ? (
+          <a href={l.href} {...(l.external ? { rel: 'noopener' } : {})}>{l.label}</a>
+        ) : l.kind === 'todo' ? (
+          <span>{l.label}: <Todo value={l.note} /></span>
+        ) : null}
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-24);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+</style>
