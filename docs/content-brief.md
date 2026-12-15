@@ -50,7 +50,7 @@ on the flight. I completed the FEA of how the box mounts to the vehicle's rack u
 critical load cases, using 3DEXPERIENCE. The team is still finalizing the remaining requirements
 and the manufacturing plan.
 - No numbers, margins, or load values anywhere.
-- Role/title: TODO
+- No role field.
 - Tools: 3DEXPERIENCE, composite laminate analysis
 
 ### Hypersonic panel-method solver (detail page)
@@ -102,7 +102,8 @@ Edwardson School of Industrial Engineering, Purdue. In progress. Approved by my 
 Modeled and assembled a miniature engine in Siemens NX with GD&T annotation, validated the
 mechanism with NX motion simulation, and managed design iterations and part revisions in Aras PLM
 to mirror an industry product lifecycle workflow.
-- Course and semester: TODO. Render: TODO (user will supply).
+- Course: Purdue MFET 16300, Graphical Communication and Spatial Analysis. Fall 2024.
+- Role: TODO. Render: TODO (user will supply).
 - Tools: Siemens NX, Aras PLM, GD&T
 
 ## Research
@@ -173,7 +174,8 @@ handoffs to the others.
   rapid design iteration: geometry, coefficient database, and trajectory feed four parallel
   analysis workstreams (GNC, structures, aerothermal, aerodynamics) into a design review gate."
   Caption: Rapid Iteration Design Process, with an "Open full size (PDF)" link. Scrolls sideways
-  on narrow screens instead of shrinking.
+  on narrow screens instead of shrinking. Image: src/assets/figures/rapid-iteration-design-process.svg
+  (pdftocairo -svg, then svgo). Clicking the image also opens the PDF.
 - Links to the Hypersonic panel-method solver page.
 
 ### Research and Strategic Initiatives Analyst, Edwardson School of Industrial Engineering (Spring 2025 to present)
