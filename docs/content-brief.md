@@ -110,28 +110,41 @@ to mirror an industry product lifecycle workflow.
 ### Supersonic diamond airfoil (Jan to May 2025)
 Aerodynamics researcher, Purdue University. Tested a diamond airfoil in Purdue's Mach 2.4
 supersonic wind tunnel, computing lift and drag from measured shock angles and visualizing shock
-structure with schlieren imaging. Wrote MATLAB scripts for oblique shock and Prandtl-Meyer
+structure with shadowgraph imaging. Wrote MATLAB scripts for oblique shock and Prandtl-Meyer
 predictions and set up Ansys Fluent CFD. Theory, CFD, and experiment agreed within 1.7%.
 Presented at the Purdue Spring Undergraduate Research Conference.
-- Tools: MATLAB, Ansys Fluent, schlieren imaging, supersonic wind tunnel
-- Poster: /docs/diamond-airfoil-poster.pdf (user will supply)
+- Tools: MATLAB, Ansys Fluent, shadowgraph imaging, supersonic wind tunnel
+- Poster: /docs/diamond-airfoil-poster.pdf
 
 ### Time-series database benchmarking for hypersonic flight data (Aug 2023 to May 2024)
-Undergraduate data science intern, Stratolaunch. Built a Linux-based benchmarking suite in Python
-and SQL to compare five database systems on query execution and data ingestion for hypersonic
-flight datasets. Recommended DolphinDB, which improved ingestion and query speeds by 64%, and
-presented the findings to Stratolaunch.
+Undergraduate data science intern, Stratolaunch. Approved to post.
+Member of the comparative analysis team in a seven-student Data Mine group working with
+Stratolaunch. Built a Linux-based benchmarking suite in Python and SQL to compare five time-series
+database systems on query execution and data ingestion for high-speed flight test data. Our later
+recommendation of DolphinDB improved ingestion and query speeds by 64%, and we presented the
+findings to Stratolaunch. The poster shows our mid-year progress.
 - Tools: Python, SQL, SQLite, Pandas, Linux
-- Poster: TODO (render a visible placeholder, no file link yet)
+- Poster: /docs/stratolaunch-poster.pdf, linked as "Poster (mid-year, PDF)"
 
 ## Papers (coursework, labeled as such)
-Technical papers written for Purdue aerospace coursework. Compact list, not full cards.
-Order: turbopump, winglet vortices, hybrid-electric turbofan, UH-60A.
-1. Turbopump design and cavitation control in cryogenic rocket engines. Course/semester: TODO. My part: TODO.
-2. Visualization and analysis of trailing edge vortices to evaluate winglet effects. TODO, TODO.
-3. Hybrid-electric turbofan aircraft propulsion systems. TODO, TODO.
-4. Aerodynamics of the UH-60A helicopter. TODO, TODO.
-PDFs at /docs/<slug>.pdf (user will supply).
+Intro: Group papers and reports written for aerospace coursework at Purdue and Universidad Carlos
+III de Madrid. Compact list, no "my part" field. PDFs at /docs/<slug>.pdf.
+1. Turbopump design and cavitation control in cryogenic rocket engines. Purdue AAE 33900,
+   Aerospace Propulsion, Fall 2025. Group literature review. Review of how cryogenic turbopump
+   designs from the 1970s to the 2020s, from NASA's inducer handbook to the LE-5, Vulcain, LE-9,
+   and ISRO engines, have controlled cavitation.
+2. Visualization and analysis of trailing edge vortices to evaluate winglet effects. Purdue
+   AAE 33401, Aerodynamics Laboratory, Fall 2025. Group lab report. Dye visualization of wingtip
+   vortices in a water tunnel, plus induced-drag calculations for a baseline wing and two winglet
+   sizes. For this wing, the winglets increased induced drag at pre-stall angles.
+3. Hybrid-electric turbofan aircraft propulsion systems. Universidad Carlos III de Madrid, Energy
+   in Transport, Spring 2026. Group case study. Thermodynamic cycle analysis of an A320's CFM56
+   turbofan and sizing of a parallel hybrid-electric version for a Madrid to Paris mission,
+   including battery capacity and mass.
+4. Aerodynamics of the UH-60A helicopter. Universidad Carlos III de Madrid, Helicopters and Other
+   Aircrafts, Spring 2026. Group project. MATLAB model of the UH-60A main rotor, from momentum
+   theory to blade element momentum theory in hover, plus a forward-flight trim solver. I built
+   the mathematical model for the aerodynamics module.
 
 ## Experience
 Order: Boiler Blackout, GE Aerospace, StandardAero, Research and Strategic Initiatives Analyst,
@@ -156,7 +169,11 @@ On the team side, I wrote our Rapid Iteration Design Process, the workflow that 
 cycle through design iterations, and made sure each subteam understood its own role and its
 handoffs to the others.
 - Tools: CBAero, FUN3D, MATLAB, Python
-- Figure: Rapid Iteration Design Process chart (user will supply; TODO placeholder until then)
+- Figure: page 1 of /docs/rapid-iteration-design-process.pdf as an image. Alt: "Flowchart of a
+  rapid design iteration: geometry, coefficient database, and trajectory feed four parallel
+  analysis workstreams (GNC, structures, aerothermal, aerodynamics) into a design review gate."
+  Caption: Rapid Iteration Design Process, with an "Open full size (PDF)" link. Scrolls sideways
+  on narrow screens instead of shrinking.
 - Links to the Hypersonic panel-method solver page.
 
 ### Research and Strategic Initiatives Analyst, Edwardson School of Industrial Engineering (Spring 2025 to present)
