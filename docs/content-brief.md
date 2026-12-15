@@ -103,7 +103,7 @@ Modeled and assembled a miniature engine in Siemens NX with GD&T annotation, val
 mechanism with NX motion simulation, and managed design iterations and part revisions in Aras PLM
 to mirror an industry product lifecycle workflow.
 - Course: Purdue MFET 16300, Graphical Communication and Spatial Analysis. Fall 2024.
-- No role field. Render: TODO (user will supply).
+- No role field. Text-only entry: no render or image.
 - Tools: Siemens NX, Aras PLM, GD&T
 
 ## Research
@@ -184,14 +184,15 @@ One entry with three projects underneath.
   IE graduate programs across 50+ variables to find which factors move rank. Ran an independent
   Power BI study on department head tenure versus ranking across the top 18 programs, with
   regression and significance testing in R. Presented findings to the IE Advisory Council,
-  including department leadership and industry executives. Poster: /docs/ie-rankings-poster.pdf
+  including department leadership and industry executives. No poster link.
 - Research complexity dashboard (Fall 2025). Built a data-driven way to measure the complexity of
   research proposals and investigators from proposal data: investigator roles, duration, proposal
   type, funding, submission activity, and award outcomes. Modeled it in Power BI with DAX,
   aggregating proposal-level data by investigator into normalized 0 to 1 metrics, and tested
   weighted scoring models for composite scores. Leadership feedback pushed the method toward
   collaboration factors, like the number of investigators and participating units.
-  Poster: /docs/complexity-dashboard-poster.pdf
+  Presented at the 2026 Spring Undergraduate Research Conference.
+  Poster: /docs/complexity-dashboard-poster.pdf, linked as "Poster (PDF)".
 - Research-intelligence system (Fall 2026 to present). Moved from analysis to building an
   AI-assisted pipeline that surfaces funding opportunities, policy changes, and research
   developments so faculty don't have to watch dozens of agency sites. Links to the detail page.
@@ -239,5 +240,5 @@ figure (optional {src, alt, caption}), section (project | research | paper | exp
 draft (optional, hidden in production builds).
 
 ## Assets the user will add later
-Resume PDF, four posters, four papers, 9 to 12 photos, Little Blazer render.
+Resume PDF and 9 to 12 photos. (Posters and papers are in public/docs/.)
 Until then each links to a visible TODO placeholder, not a broken link.
