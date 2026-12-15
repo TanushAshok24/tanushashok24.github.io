@@ -10,8 +10,11 @@ tools: [CBAero, FUN3D, MATLAB, Python]
 order: 1
 figure:
   src: "TODO: add Rapid Iteration Design Process chart"
-  alt: Rapid Iteration Design Process chart showing how the four subteams cycle through design iterations and hand off to each other.
+  alt: "Flowchart of a rapid design iteration: geometry, coefficient database, and trajectory feed four parallel analysis workstreams (GNC, structures, aerothermal, aerodynamics) into a design review gate."
   caption: Rapid Iteration Design Process
+  link:
+    label: Open full size (PDF)
+    href: /docs/rapid-iteration-design-process.pdf
 links:
   - label: Hypersonic panel-method solver
     href: /projects/hypersonic-panel-solver

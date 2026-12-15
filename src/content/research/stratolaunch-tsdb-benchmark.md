@@ -4,13 +4,15 @@ org: Stratolaunch
 role: Undergraduate data science intern
 dateStart: 2023-08
 dateEnd: 2024-05
-summary: Recommended DolphinDB, which improved ingestion and query speeds by 64%.
+summary: The team's DolphinDB recommendation improved ingestion and query speeds by 64%.
 tools: [Python, SQL, SQLite, Pandas, Linux]
 links:
-  - label: Poster
-    href: "TODO: add Stratolaunch poster"
+  - label: Poster (mid-year, PDF)
+    href: /docs/stratolaunch-poster.pdf
 ---
 
-Built a Linux-based benchmarking suite in Python and SQL to compare five database systems on query
-execution and data ingestion for hypersonic flight datasets. Recommended DolphinDB, which improved
-ingestion and query speeds by 64%, and presented the findings to Stratolaunch.
+Member of the comparative analysis team in a seven-student Data Mine group working with
+Stratolaunch. Built a Linux-based benchmarking suite in Python and SQL to compare five time-series
+database systems on query execution and data ingestion for high-speed flight test data. Our later
+recommendation of DolphinDB improved ingestion and query speeds by 64%, and we presented the
+findings to Stratolaunch. The poster shows our mid-year progress.
