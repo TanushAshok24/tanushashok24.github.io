@@ -1,8 +1,8 @@
 ---
 title: Little Blazer engine assembly
-org: "Purdue University, TODO: course"
+org: Purdue MFET 16300, Graphical Communication and Spatial Analysis
 role: "TODO: role"
-dateStart: "TODO: semester"
+dateStart: Fall 2024
 tools: [Siemens NX, Aras PLM, GD&T]
 links:
   - label: Render

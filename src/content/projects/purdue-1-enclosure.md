@@ -1,7 +1,6 @@
 ---
 title: Purdue 1 experiment enclosure
 org: Purdue 1, Purdue University
-role: "TODO: role/title"
 dateStart: 2026-08
 dateEnd: present
 status: In progress
