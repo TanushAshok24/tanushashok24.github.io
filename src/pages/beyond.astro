@@ -1,13 +1,17 @@
 ---
-import { Image } from 'astro:assets';
+import path from 'node:path';
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
+import { jpegSize } from '../lib/jpeg-size';
 
 const page = await getEntry('pages', 'beyond');
 if (!page) throw new Error('Missing src/content/pages/beyond.md');
 const { Content } = await render(page);
 const photos = (await getCollection('photos')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+// Read each file's real size so width/height reserve the right space (no layout shift, no cropping).
+// Photo 1 is above the fold at 390, 768 and 1440 px; the rest lazy-load.
+const sized = photos.map((p) => ({ ...p.data, ...jpegSize(path.join(process.cwd(), 'public', p.data.src)) }));
 ---
 <Base title={page.data.title} description={page.data.description}>
   <article class="beyond">
@@ -18,16 +22,18 @@ const photos = (await getCollection('photos')).sort((a, b) => (a.data.order ?? 9
       <p><Todo value="TODO: add 9 to 12 photos (EXIF stripped, alt text on each)" /></p>
     ) : (
       <ul class="gallery" aria-label="Photo gallery">
-        {photos.map((photo) => (
+        {sized.map((photo, i) => (
           <li>
             <figure>
-              <Image
-                src={photo.data.src}
-                alt={photo.data.alt}
-                widths={[400, 800, 1200]}
-                sizes="(min-width: 1024px) 22rem, (min-width: 768px) 45vw, 100vw"
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
               />
-              {photo.data.caption && <figcaption>{photo.data.caption}</figcaption>}
+              {photo.caption && <figcaption>{photo.caption}</figcaption>}
             </figure>
           </li>
         ))}
@@ -44,11 +50,12 @@ const photos = (await getCollection('photos')).sort((a, b) => (a.data.order ?? 9
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: var(--space-16);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    /* Columns keep every photo at its own aspect ratio; reading order stays the list order. */
+    columns: 3 18rem;
+    column-gap: var(--space-16);
   }
+  .gallery li { break-inside: avoid; margin-bottom: var(--space-16); }
   figure { margin: 0; display: grid; gap: var(--space-8); }
-  figure :global(img) { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+  figure img { width: 100%; height: auto; }
   figcaption { font-size: var(--text-sm); color: var(--color-text-muted); }
 </style>

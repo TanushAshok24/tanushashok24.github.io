@@ -95,13 +95,13 @@ const profile = defineCollection({
 
 const photos = defineCollection({
   loader: file('./src/content/photos.yaml'),
-  schema: ({ image }: SchemaContext) =>
-    z.object({
-      src: image(),
-      alt: z.string().min(1, 'Every image needs alt text'),
-      caption: z.string().optional(),
-      order: z.number().optional(),
-    }),
+  // Served as-is from public/photos/ (no re-encoding); width and height are read from the file.
+  schema: z.object({
+    src: z.string().regex(/^\/photos\/[\w.-]+\.jpe?g$/i, 'Use a /photos/<file>.jpg path in public/'),
+    alt: z.string().min(1, 'Every image needs alt text'),
+    caption: z.string().optional(),
+    order: z.number().optional(),
+  }),
 });
 
 export const collections = {
