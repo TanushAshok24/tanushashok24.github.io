@@ -1,0 +1,58 @@
+name: CI
+
+# Build and check draft work. Visible TODOs are reported, not fatal, here;
+# the deploy workflow is the one that fails on them.
+on:
+  pull_request:
+  push:
+    branches: [draft-1]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check
+        run: npx astro check
+
+      - name: Build (production, drafts hidden)
+        run: npx astro build
+
+      - name: Internal links
+        run: npm run check:links
+
+      - name: Image metadata
+        run: npm run check:exif
+
+      - name: Visible TODOs (report only)
+        run: node scripts/check-todo.mjs --report
+
+      - name: Install Chromium for screenshots
+        run: npx playwright install --with-deps chromium
+
+      - name: Screenshots (390/768/1440, light and dark)
+        run: npm run screenshots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: screenshots/
+          retention-days: 14
+          if-no-files-found: ignore

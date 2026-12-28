@@ -27,7 +27,8 @@ Static site, deployed to GitHub Pages. Content lives in docs/content-brief.md.
 - The minimal design skill in .claude/skills/minimal is the source of truth for style.
 - impeccable (if installed): use critique, audit, and polish only, and only when I ask.
   Don't run steer commands (bolder, overdrive, delight, animate) unless I ask.
-- playwright skill (if installed): use it for the screenshot checks. Run headless.
+- playwright skill (if installed): use it for the screenshot checks. Run headless:
+  set PW_HEADLESS=true for anything run through the skill (it defaults to a visible browser).
   Never commit node_modules, browser downloads, or screenshots.
 - Read any skill's scripts before running them. Don't run third-party installers.
 

@@ -1,0 +1,20 @@
+---
+import Todo from './Todo.astro';
+import { formatDate } from '../lib/entries';
+import { isTodo } from '../lib/todo';
+
+interface Props {
+  start: string;
+  end?: string;
+}
+const { start, end } = Astro.props;
+---
+<span class="dates">
+  {isTodo(start) ? <Todo value={start} /> : formatDate(start)}
+  {end && (
+    <>
+      {' – '}
+      {isTodo(end) ? <Todo value={end} /> : formatDate(end)}
+    </>
+  )}
+</span>

@@ -1,0 +1,10 @@
+---
+import { todoNote } from '../lib/todo';
+
+interface Props {
+  /** The raw value, e.g. "TODO: verify email" or "TODO". */
+  value: string;
+}
+const note = todoNote(Astro.props.value);
+---
+<span class="todo" data-todo>TODO{note && `: ${note}`}</span>
