@@ -25,7 +25,7 @@ Unknown facts are marked TODO and must render as visible placeholders. Never inv
 - B.S. Aerospace Engineering, Purdue University, May 2027. No minor shown in the title block.
 - Focus: Aerodynamics, Hypersonics/Supersonics, Air-breathing Propulsion, Test, and Structural Analysis
 - Contact: tanush.ashok05@gmail.com, https://www.linkedin.com/in/tanush-ashok,
-  resume PDF at /docs/Tanush_Ashok_Resume.pdf
+  resume PDF at /docs/tanush-ashok-resume.pdf, linked as "Résumé (PDF)" in the title block
 
 ## About (home page, top)
 I'm an aerospace engineering student at Purdue, graduating May 2027. I've worked on repair
@@ -240,5 +240,5 @@ figure (optional {src, alt, caption}), section (project | research | paper | exp
 draft (optional, hidden in production builds).
 
 ## Assets the user will add later
-Resume PDF and 9 to 12 photos. (Posters and papers are in public/docs/.)
+9 to 12 photos. (Résumé, posters, and papers are in public/docs/.)
 Until then each links to a visible TODO placeholder, not a broken link.
