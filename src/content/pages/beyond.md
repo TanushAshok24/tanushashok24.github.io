@@ -6,7 +6,7 @@ description: Outside engineering, Tanush Ashok plays and follows baseball, mixes
 ## Baseball
 
 <!-- TODO: confirm wording. -->
-Played my whole life through high school, until senior year. Now I follow it closely as a Yankees
+Played my whole life through high school and am a big Yankees
 fan.
 
 ## DJing
