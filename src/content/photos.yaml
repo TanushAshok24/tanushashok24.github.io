@@ -2,44 +2,44 @@
 # Files live in public/photos/ and are served byte-for-byte (no re-encoding).
 # Strip EXIF/GPS before adding a file (CI checks this):
 #   exiftool -all= -overwrite_original public/photos/*.jpg
-# Alt text describes subject and light only until locations are confirmed.
+# Alt text describes subject and light; locations are the ones Tanush confirmed.
 - id: photo-01
   src: /photos/photo-01.jpg
-  alt: Five-story pagoda silhouetted against an orange sunset, above tiled rooftops and glowing lanterns.
+  alt: Five-story pagoda in Kyoto silhouetted against an orange sunset, above tiled rooftops and glowing lanterns.
   order: 1
 - id: photo-02
   src: /photos/photo-02.jpg
-  alt: An older man with a shoulder bag walks a gravel path between a moss garden and a bamboo fence, under bright green trees.
+  alt: An older man with a shoulder bag walks a gravel path between a moss garden and a bamboo fence in Kyoto, under bright green trees.
   order: 2
 - id: photo-03
   src: /photos/photo-03.jpg
-  alt: Tall sea cliffs topped with green growth above calm water at sunset, with pink flowers in the foreground.
+  alt: Tall sea cliffs at Uluwatu, Bali, topped with green growth above calm water at sunset, with pink flowers in the foreground.
   order: 3
 - id: photo-04
   src: /photos/photo-04.jpg
-  alt: A lit white obelisk in a wide city intersection at dusk, with traffic light trails and an orange glow along the horizon.
+  alt: The Obelisco in Buenos Aires, lit white in a wide intersection at dusk, with traffic light trails and an orange glow along the horizon.
   order: 4
 - id: photo-05
   src: /photos/photo-05.jpg
-  alt: A person in silhouette looks up at large stepped stone blocks, with the sun glowing through a hazy sky.
+  alt: A person in silhouette looks up at large stepped stone blocks in Giza, with the sun glowing through a hazy sky.
   order: 5
 - id: photo-06
   src: /photos/photo-06.jpg
-  alt: A small white dog stands on a low stone wall in front of a large pyramid, with the sun flaring in a hazy sky and a smaller pyramid in the distance.
+  alt: A small white dog stands on a low stone wall in front of a large pyramid in Giza, with the sun flaring in a hazy sky and a smaller pyramid in the distance.
   order: 6
 - id: photo-07
   src: /photos/photo-07.jpg
-  alt: A person carrying a bag walks down a narrow city street toward low sun shining between tall buildings and overhead wires.
+  alt: A person carrying a bag walks down a narrow street in Seoul toward low sun shining between tall buildings and overhead wires.
   order: 7
 - id: photo-08
   src: /photos/photo-08.jpg
-  alt: The sun setting behind a skyscraper in a hazy orange skyline, with an airliner flying above.
+  alt: The sun setting behind a skyscraper in Seoul's hazy orange skyline, with an airliner flying above.
   order: 8
 - id: photo-09
   src: /photos/photo-09.jpg
-  alt: An ornate stone building with a tall spired tower and decorative windmill blades, against a pale blue sky with birds overhead.
+  alt: An ornate stone building in Buenos Aires with a tall spired tower and decorative windmill blades, against a pale blue sky with birds overhead.
   order: 9
 - id: photo-10
   src: /photos/photo-10.jpg
-  alt: Overhead view of a curved sandy beach below a green-topped cliff, with turquoise waves breaking on the shore.
+  alt: Overhead view of a curved sandy beach on Nusa Penida, Bali, below a green-topped cliff, with turquoise waves breaking on the shore.
   order: 10
