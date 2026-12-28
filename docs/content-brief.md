@@ -229,8 +229,9 @@ teams, since each set hard constraints on volume, center of gravity, and access.
   rendered).
 - SMHclimate. Co-founded SMHclimate, a blog educating teens about climate change. It reached
   20,000 website views and built a statewide audience. Tools: HTML, JavaScript, GitHub Pages.
-- Photography. Aviation and travel photos from trips. Gallery of 9 to 12 images.
-  Photos go in src/assets/photos/ with EXIF/GPS stripped. Alt text required on every image.
+- Photography. Aviation and travel photos from trips. Gallery of 10 images.
+  Photos go in public/photos/ (served as-is, no re-encoding) with EXIF/GPS stripped, listed in
+  src/content/photos.yaml. Alt text required on every image.
 
 ## Entry schema (content collections)
 title, org, role, dateStart, dateEnd (or "present"), status (optional: "In progress"),
@@ -240,5 +241,5 @@ figure (optional {src, alt, caption}), section (project | research | paper | exp
 draft (optional, hidden in production builds).
 
 ## Assets the user will add later
-9 to 12 photos. (Résumé, posters, and papers are in public/docs/.)
+None. (Résumé, posters, and papers are in public/docs/; photos in public/photos/.)
 Until then each links to a visible TODO placeholder, not a broken link.
